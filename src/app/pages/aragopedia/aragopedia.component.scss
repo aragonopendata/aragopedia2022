@@ -1,63 +1,85 @@
+/* ARAGOPEDIA - COMPLETAMENTE REESCRITO MOBILE-FIRST */
+
 .aragopedia {
-    min-height: 600px;
-    margin: auto;
-    margin-top: 6em;
+    /* ELIMINADO min-height problemático - altura dinámica basada en contenido */
+    margin: 0 auto;
+    padding: 1rem 0; /* Padding mínimo en lugar de margin-top brutal */
+
+    /* Solo en desktop añadir más espacio si es realmente necesario */
+    @media (min-width: 992px) {
+        padding: 2rem 0; /* Más espacio en desktop */
+        min-height: 200px; /* Mínimo mucho menor */
+    }
+
+    @media (min-width: 1200px) {
+        padding: 3rem 0; /* El espacio original solo en pantallas grandes */
+    }
 }
 
+/* BOTÓN RETURN - OPTIMIZADO PARA NO INTERFERIR CON SCROLL */
 .return {
-    width: fit-content;
     position: fixed;
-    bottom: 10px;
-    right: 10px;
+    bottom: 15px; /* Más cerca del borde en móvil */
+    right: 15px;
+    width: fit-content;
     z-index: 999;
+    pointer-events: none; /* Importante: no interfiere con scroll */
 
     .return__btn {
-        padding: 6px;
-        border-radius: 60px;
-        margin: auto;
+        pointer-events: auto; /* Solo el botón es clickeable */
+        padding: 8px;
+        border-radius: 50%;
+        border: none;
         outline: none;
-        border-width: 0;
         cursor: pointer;
+        /* ELIMINADO touch-action problemático */
 
-        background: rgba(0, 71, 92, 0.65);
-        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
-        backdrop-filter: blur(4.5px);
-        -webkit-backdrop-filter: blur(4.5px);
-        transition: all 0.3s;
+        background: rgba(0, 71, 92, 0.8); /* Más opaco en móvil */
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        transition: all 0.2s ease;
 
         .return__text {
-            display: none;
+            display: none; /* Oculto por defecto en móvil */
         }
 
         .mat-icon {
-            font-size: 32px;
+            font-size: 24px; /* Más pequeño en móvil */
+            width: 24px;
+            height: 24px;
             display: flex;
             justify-content: center;
             align-items: center;
+            color: white;
         }
 
         &:hover {
             background: var(--accent-color);
-            box-shadow: 0 0 15px 10px rgba(0, 0, 0, 0.1);
+            transform: scale(1.05);
         }
     }
 }
 
-@media screen and (min-width: 720px) {
+/* Desktop - botón más grande */
+@media (min-width: 768px) {
     .return {
-        right: 30px;
-        bottom: 30px;
+        bottom: 25px;
+        right: 25px;
 
         .return__btn {
-            padding: 15px 20px;
-            border-radius: 3px;
+            padding: 12px 20px;
+            border-radius: 25px;
 
             .return__text {
-                display: block;
+                display: inline-block;
+                margin-left: 8px;
+                color: white;
+                font-weight: 500;
             }
 
             .mat-icon {
-                display: none;
+                font-size: 20px;
+                width: 20px;
+                height: 20px;
             }
         }
     }

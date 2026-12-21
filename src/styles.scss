@@ -49,18 +49,90 @@ body.zoomed {
     --h1: 32px;
     --h2: 28px;
     --h3: 24px;
+
+    /* Variables del sistema desy extraídas del header */
+    --blue: #007bff;
+    --indigo: #6610f2;
+    --purple: #6f42c1;
+    --pink: #e83e8c;
+    --red: #dc3545;
+    --orange: #fd7e14;
+    --yellow: #ffc107;
+    --green: #28a745;
+    --teal: #20c997;
+    --cyan: #17a2b8;
+    --white: #ffffff;
+    --gray: #6c757d;
+    --gray-dark: #343a40;
+    --primary: #00607a;
+    --secondary: #d6eaf0;
+    --success: #158930;
+    --info: #00475C;
+    --warning: #b88e12;
+    --danger: #a40014;
+    --light: #ededec;
+    --dark: #5e616b;
+    --desy-color-white: #ffffff;
+    --desy-color-black: #1f2331;
+    --desy-color-neutral-dark: #5e616b;
+    --desy-color-neutral-base: #92949B;
+    --desy-color-neutral-light: #ededec;
+    --desy-color-neutral-lighter: #f6f6f5;
+    --desy-color-primary-dark: #00475C;
+    --desy-color-primary-base: #00607a;
+    --desy-color-primary-light: #d6eaf0;
+    --desy-color-warning-dark: #b88e12;
+    --desy-color-warning-base: #fdcb33;
+    --desy-color-warning-light: #fef6b2;
+    --desy-color-alert-dark: #a40014;
+    --desy-color-alert-base: #d22333;
+    --desy-color-alert-light: #fbd3ce;
+    --desy-color-success-dark: #158930;
+    --desy-color-success-base: #24d14c;
+    --desy-color-success-light: #dcf8e2;
+    --desy-color-link-dark: #00475C;
+    --desy-color-link-base: #00607a;
+    --desy-color-link-light: #d6eaf0;
+    --openSans: Open Sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+    --openSansSemiBold: Open Sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+    --openSansBold: Open Sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+    --openSansSemiBoldItalic: Open Sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+    --desy-border-radius: 0.1875rem;
+    --border-radius: 0.1875rem;
+    --s-base: 1rem;
+    --desy-font-weight-normal: 400;
+    --desy-font-weight-bold: 700;
+    --desy-font-weight-semibold: 600;
+    --desy-text-size-lg: 1.125rem;
+    --desy-text-size-xl: 1.25rem;
+    --desy-text-size-xs: 0.75rem;
+    --desy-text-size-base: 1rem;
+    --desy-text-size-sm: 0.875rem;
+    --h0-font-size: 2.5rem;
+    --h1-font-size: 1.875rem;
+    --h2-font-size: 1.5rem;
+    --h3-font-size: 1.125rem;
+    --h4-font-size: 1rem;
+    --font-family-base: Open Sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-family-sans-serif: Open Sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-family-monospace: SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
 }
 
-html,
-body {
-/*     height: 100%;
- */    color: var(--text-color);
+/* SISTEMA BASE MOBILE-FIRST - REESCRITO COMPLETAMENTE */
+html {
+    /* Eliminado height: 100% problemático */
+    margin: 0;
+    padding: 0;
+    color: var(--text-color);
 }
 
 body {
+    /* Layout dinámico sin altura fija */
     margin: 0;
     padding: 0;
     font-family: Roboto, "Helvetica Neue", sans-serif;
+    /* Scroll optimizado para móvil sin interferencias */
+    -webkit-overflow-scrolling: touch;
 }
 
 div.space {
@@ -117,27 +189,76 @@ a {
 
 
 
-// Desktop
+/* SISTEMA DE CONTAINERS MOBILE-FIRST COMPLETAMENTE REESCRITO */
 
-// Desktop — todo lo que vaya dentro de <main> seguirá centrado
+/* Base móvil - containers dinámicos */
 main section,
 main .container {
-  max-width: 1350px;
-  padding: 0 50px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 10px; /* Mínimo padding en móvil */
   align-items: center;
   text-align: center;
-  padding-top: 10px;
-  padding-bottom: 10px;
+  padding-top: 5px;
+  padding-bottom: 5px;
 }
 
-// Footer — misma anchura y padding pero alineado a la izquierda
 footer .container {
-  max-width: 1350px;
-  padding: 0 50px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 10px;
   align-items: center;
   text-align: left;
-  padding-top: 10px;
-  padding-bottom: 10px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+/* Tablet - más padding pero sin max-width restrictivo */
+@media (min-width: 768px) {
+  main section,
+  main .container {
+    padding: 0 20px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  footer .container {
+    padding: 0 20px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+}
+
+/* Desktop - max-width más razonable y padding original */
+@media (min-width: 1200px) {
+  main section,
+  main .container {
+    max-width: 1200px; /* Reducido de 1500px */
+    padding: 0 30px;   /* Reducido de 50px */
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  footer .container {
+    max-width: 1200px;
+    padding: 0 30px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+}
+
+/* Desktop amplio - solo aquí volver al padding original */
+@media (min-width: 1400px) {
+  main section,
+  main .container {
+    max-width: 1400px;
+    padding: 0 50px;
+  }
+
+  footer .container {
+    max-width: 1400px;
+    padding: 0 50px;
+  }
 }
 
 .btn {
@@ -152,15 +273,43 @@ footer .container {
     border-radius: 3px;
 }
 
-//Mobile
+/* OPTIMIZACIÓN SCROLL MÓVIL - SOLUCIÓN QUIRÚRGICA FINAL */
+@media screen and (max-width: 768px) {
+    html, body {
+        /* SCROLL NATURAL SIN INTERFERENCIAS */
+        -webkit-overflow-scrolling: touch;
+        /* CRITICAL: overscroll-behavior más agresivo para eliminar bounce */
+        overscroll-behavior-y: none; /* none en lugar de contain */
+        overscroll-behavior-x: none;
+    }
 
-@media screen and (max-width: 576px) {
+    main {
+        /* ASEGURAR que main no añade altura extra */
+        display: block;
+        overflow: visible;
+    }
 
-    main section,
-    main .container {
-        // width: 100%;
-        padding: 0 10px;
+    /* Prevenir que elementos fixed interfieran con scroll */
+    [style*="position: fixed"] {
+        position: sticky !important;
+    }
 
+    /* Touch optimizado solo donde sea necesario */
+    .timeline-container canvas {
+        touch-action: pan-x pan-y;
+    }
+
+    .table-wrapper {
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-x;
+    }
+
+    /* Forzar que el contenido termine donde debe terminar */
+    body::after {
+        content: "";
+        display: block;
+        height: 0;
+        clear: both;
     }
 }
 
@@ -179,5 +328,80 @@ footer .container {
 
 .text-left {
     text-align: left;
+}
+
+/* SISTEMA ANTI-OVERSCROLL Y UTILIDADES MOBILE-FIRST */
+
+/* Prevenir padding/margin excesivo en móvil */
+@media (max-width: 768px) {
+    /* Override cualquier elemento con spacing brutal */
+    [style*="margin-bottom: 100px"],
+    [style*="margin-top: 100px"],
+    [style*="padding-bottom: 100px"],
+    [style*="padding-top: 100px"] {
+        margin: 0.5rem 0 !important;
+        padding: 0.5rem 0 !important;
+    }
+
+    /* Elementos con min-height problemático */
+    [style*="min-height: 600px"],
+    [style*="min-height: 500px"],
+    [style*="min-height: 400px"] {
+        min-height: auto !important;
+    }
+
+    /* Contenedores que podrían causar overscroll */
+    .container,
+    .section,
+    main > *:last-child {
+        margin-bottom: 1rem !important;
+    }
+
+    /* Espaciado final mínimo */
+    body > *:last-child,
+    main > *:last-child,
+    .template__statistics:last-child {
+        margin-bottom: 3rem !important; /* Espacio mínimo para botón flotante */
+        padding-bottom: 0 !important;
+    }
+}
+
+/* Utilidades responsive para espaciado controlado */
+.mobile-spacing-sm { margin: 0.5rem 0; }
+.mobile-spacing-md { margin: 1rem 0; }
+.mobile-spacing-lg { margin: 1.5rem 0; }
+
+@media (min-width: 768px) {
+    .mobile-spacing-sm { margin: 1rem 0; }
+    .mobile-spacing-md { margin: 2rem 0; }
+    .mobile-spacing-lg { margin: 3rem 0; }
+}
+
+/* OVERRIDE QUIRÚRGICO PARA ELEMENTOS PROBLEMÁTICOS IDENTIFICADOS */
+@media (max-width: 768px) {
+    .template__caracteristicas,
+    .miembros,
+    .template__statistics,
+    .presupuestos {
+        margin-top: 0.5rem !important;
+        margin-bottom: 0.5rem !important;
+        padding-top: 0.5rem !important;
+        padding-bottom: 0.5rem !important;
+    }
+
+    /* FORZAR espaciado final mínimo */
+    body > *:last-child,
+    main > *:last-child,
+    .template__statistics:last-child,
+    footer {
+        margin-bottom: 2rem !important; /* Espacio mínimo para scroll natural */
+        padding-bottom: 0 !important;
+    }
+
+    /* Elementos desy-card que causan "parte blanca" */
+    desy-card,
+    [class*="desy-card"] {
+        margin-bottom: 0.5rem !important;
+    }
 }
 

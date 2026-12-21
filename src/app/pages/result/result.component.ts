@@ -9,6 +9,7 @@ import { AragopediaService } from 'src/app/components/aragopedia-tabla-datos/ara
 import { ChartConfiguration, ChartType } from 'chart.js';
 import { BaseChartDirective } from 'ng2-charts';
 import { QueryLinkService } from '../query-results/query-link.service';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 interface DataLinks {
   sueloUrbano: string,
@@ -83,13 +84,14 @@ export class ResultComponent {
   }
 
   constructor(
-    public resultSvc: ResultService, 
-    private fb: FormBuilder, 
-    private _route: ActivatedRoute, 
-    private http: HttpClient, 
+    public resultSvc: ResultService,
+    private fb: FormBuilder,
+    private _route: ActivatedRoute,
+    private http: HttpClient,
     public aragopediaSvc: AragopediaService,
     private router: Router,
-    private queryLinkService: QueryLinkService
+    private queryLinkService: QueryLinkService,
+    private sanitizer: DomSanitizer
   ) { }
 
   temp = undefined;
@@ -146,6 +148,7 @@ export class ResultComponent {
   explotacionesGanaderas!: string;
   plazasHoteleras!: string;
   codigoIne: any;
+  aemetUrl: SafeResourceUrl | null = null;
   leerMas: boolean = false;
   personasIlustres: any;
   entidadesSingulares: any;
@@ -321,7 +324,39 @@ export class ResultComponent {
           this.dataSource.datosContacto = this.exportHtmlQuery(this.queryUrlContacto);
         }
 
-        this.queryUrlMiembrosPleno = `https://opendata.aragon.es/sparql?default-graph-uri=&query=select++distinct+%3Fpersona+%3Fcargo+%3FnombrePersona+from+%3Chttp%3A%2F%2Fopendata.aragon.es%2Fdef%2Fei2av2%3E+where+%7B%0D%0A%3Fpuesto+%3Fp+%3Fo%3B%0D%0A+++%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Forg%23role%3E+%3Frol%3B%0D%0A+++%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Forg%23postIn%3E+%3Chttp%3A%2F%2Fopendata.aragon.es%2Frecurso%2Fsector-publico%2Forganizacion%2F${this.tipoLocalidad}%2F${this.codigoIne}%3E.%0D%0A%3Frol+dc%3Atitle+%3Fcargo.%0D%0A%3Fpersona+++%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Forg%23holds%3E+%3Fpuesto.%0D%0AOPTIONAL+%7B+%3Fpersona+%3Chttp%3A%2F%2Fxmlns.com%2Ffoaf%2F0.1%2Fname%3E+%3FnombrePersona.+%7D%0D%0A%7D&format=application%2Fsparql-results%2Bjson&timeout=0&signal_void=on`;
+        // Query especial para comunidades autónomas que busca en todas las unidades organizativas
+        if (this.tipoLocalidad === 'comunidad') {
+          // Query unificada para obtener todos los cargos del Gobierno de Aragón
+          const sparqlQuery = `
+            PREFIX dc: <http://purl.org/dc/elements/1.1/>
+            PREFIX org: <http://www.w3.org/ns/org#>
+            PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+
+            SELECT DISTINCT ?persona ?cargo ?nombrePersona
+            FROM <http://opendata.aragon.es/def/ei2av2>
+            WHERE {
+              ?puesto ?p ?o ;
+                org:role ?rol ;
+                org:postIn ?organizacion .
+
+              # Buscar en todas las unidades organizativas del Gobierno de Aragón
+              FILTER(REGEX(STR(?organizacion), "unidad-organizativa"))
+
+              ?rol dc:title ?cargo .
+              ?persona org:holds ?puesto .
+
+              OPTIONAL {
+                ?persona foaf:name ?nombrePersona .
+              }
+            }
+            ORDER BY ?cargo
+          `.trim();
+
+          this.queryUrlMiembrosPleno = `https://opendata.aragon.es/sparql?default-graph-uri=&query=${encodeURIComponent(sparqlQuery)}&format=application%2Fsparql-results%2Bjson&timeout=0&signal_void=on`;
+        } else {
+          // Query original para municipios, comarcas, diputaciones
+          this.queryUrlMiembrosPleno = `https://opendata.aragon.es/sparql?default-graph-uri=&query=select++distinct+%3Fpersona+%3Fcargo+%3FnombrePersona+from+%3Chttp%3A%2F%2Fopendata.aragon.es%2Fdef%2Fei2av2%3E+where+%7B%0D%0A%3Fpuesto+%3Fp+%3Fo%3B%0D%0A+++%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Forg%23role%3E+%3Frol%3B%0D%0A+++%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Forg%23postIn%3E+%3Chttp%3A%2F%2Fopendata.aragon.es%2Frecurso%2Fsector-publico%2Forganizacion%2F${this.tipoLocalidad}%2F${this.codigoIne}%3E.%0D%0A%3Frol+dc%3Atitle+%3Fcargo.%0D%0A%3Fpersona+++%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Forg%23holds%3E+%3Fpuesto.%0D%0AOPTIONAL+%7B+%3Fpersona+%3Chttp%3A%2F%2Fxmlns.com%2Ffoaf%2F0.1%2Fname%3E+%3FnombrePersona.+%7D%0D%0A%7D&format=application%2Fsparql-results%2Bjson&timeout=0&signal_void=on`;
+        }
         this.dataSource.miembrosPleno = this.exportHtmlQuery(this.queryUrlMiembrosPleno);
 
         this.queryUrlAlojamientosTuristicos = `https://opendata.aragon.es/sparql?default-graph-uri=&query=select+count%28+distinct+%3Fs%29+from+%3Chttp%3A%2F%2Fopendata.aragon.es%2Fdef%2Fei2av2%3E+where+%7B%0D%0A%3Fs+%3Fp+%3Fo%3B%0D%0A++++%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Forg%23linkedTo%3E+%3Chttp%3A%2F%2Fopendata.aragon.es%2Frecurso%2Fsector-publico%2Forganizacion%2F${this.tipoLocalidad}%2F${this.codigoIne}%3E%3B%0D%0A++++dc%3Asource+%3Chttps%3A%2F%2Fopendata.aragon.es%2Fdataset%2Fb58bc283-573f-4fa5-9c0c-ff9136eab2c1%2Fresource%2F993c5ebf-5ced-478a-8791-159b2e87e789%3E.%0D%0A%7D&format=application%2Fsparql-results%2Bjson&timeout=0&signal_void=on`;
@@ -578,6 +613,25 @@ export class ResultComponent {
           this.lugarBuscadoParsed = 'Jarque';
         }
       }
+
+      // Widget de prediccion meteorologica de AEMET
+      // URL oficial de widget embebible: /mostrarwidget/{slug}-id{codigoINE}?w={config}
+      // Parametro w: g=dias(1-4), p=campos(cielo,temp,precip,...), o=orientacion, m/x/t=colores, r=cabecera, s=fuente, n=iconos
+      if (this.tipoLocalidad === 'municipio') {
+        const slugAemet = this.lugarBuscado
+          .toLowerCase()
+          .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .replace(/\s+/g, '-')
+          .replace(/[^a-z0-9-]/g, '');
+        // g4=4 dias, p=variables+cielo+precip+temp+sensacion+humedad+viento+avisos+borde
+        // p111100001: labels ON, cielo ON, precip ON, temp ON, sensacion OFF, humedad OFF, viento OFF, avisos OFF, borde ON
+        // oh=horizontal, m=fondo blanco, x4F86D9/t95B6E9=azules por defecto AEMET, r0=sin cabecera, s5=fuente 13px, n2=iconos 35px
+        const widgetConfig = 'g4p111100001ohmffffffx4F86D9t95B6E9r0s5n2';
+        this.aemetUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
+          `https://www.aemet.es/es/eltiempo/prediccion/municipios/mostrarwidget/${slugAemet}-id${this.codigoIne}?w=${widgetConfig}`
+        );
+      }
+
       // Queries con nombres
 
       if (this.tipoLocalidad === 'municipio') {
@@ -982,10 +1036,16 @@ export class ResultComponent {
         this.columnas.forEach((element: any) => {
 
           let nombreColumnaAux = element['callret-2'].value.replaceAll(' ', '_').toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[{(/,.)}]/g, '')
-          if (element.colUri.value.indexOf("https://opendata.aragon.es/def/iaest/dimension") != -1 && element.colUri.value.indexOf("https://opendata.aragon.es/def/iaest/dimension#mes-y-ano") == -1) {
+          // Las dimensiones IAEST referencian conceptos KOS cuya etiqueta esta en
+          // skos:prefLabel, pero unas pocas (mes-y-ano, ano-de-construccion,
+          // cnae-ano, tamano-centro) traen el valor como literal. COALESCE toma la
+          // etiqueta cuando existe y el valor en bruto cuando no, de modo que no hay
+          // que mantener una lista de excepciones.
+          if (element.colUri.value.indexOf("http://opendata.aragon.es/def/iaest/dimension") != -1) {
             icolumnas++
             query += "OPTIONAL { ?obs <" + element.colUri.value + "> ?foo" + icolumnas + ".\n";
-            query += " ?foo" + icolumnas + " skos:prefLabel " + "?" + nombreColumnaAux + " } .\n";
+            query += " OPTIONAL { ?foo" + icolumnas + " skos:prefLabel ?label" + icolumnas + ". }\n";
+            query += " BIND(COALESCE(?label" + icolumnas + ", ?foo" + icolumnas + ") AS ?" + nombreColumnaAux + ") } .\n";
 
           } 
           else {

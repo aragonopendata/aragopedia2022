@@ -29,9 +29,21 @@ export class HomeComponent  {
   temasSelected!: string[];
   error: boolean = false;
 
+  ngOnInit(): void {
+    this.selectedYears = ['1978', this.currentYear];
+  }
+
   submit(): void {
     this.temasSelected = this.temas.temasSeleccionados;
   
+    if (!this.selectedYears || this.selectedYears.length === 0) {
+      this.selectedYears = ['1978', this.currentYear];
+    }
+    
+    console.log('selectedYears:', this.selectedYears);
+    console.log('temasSelected:', this.temasSelected);
+    console.log('Diferencia años:', Number(this.selectedYears[1]) - Number(this.selectedYears[0]));
+
     if (this.temasSelected.length &&
         this.temasSelected.length < 6 &&
         Number(this.selectedYears[1]) - Number(this.selectedYears[0]) >= 2) {

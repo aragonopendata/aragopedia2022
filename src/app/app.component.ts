@@ -9,7 +9,11 @@ export class AppComponent {
   title = 'aragopool';
 
   onActivate() {
-    window.scroll(0, 0);
+    // Solo hacer scroll automático en desktop, no en móvil
+    if (window.innerWidth > 768) {
+      window.scroll(0, 0);
+    }
+    // En móvil, permitir que el usuario mantenga su posición de scroll
   }
 
 }

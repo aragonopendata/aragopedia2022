@@ -1,125 +1,198 @@
-  <desy-footer >
+<!-- Footer extraído del diseño original -->
+<footer id="footer" role="contentinfo" class="pb-base bg-neutral-lighter border-neutral-base text-base text-neutral-dark" tabindex="-1" aria-labelledby="titFooter">
 
-    <!-- 1ª columna: Datos -->
-    <desy-footer-navigation [title]="'Datos'">
-      <desy-footer-navigation-item href="https://opendata.aragon.es/datos/catalogo">
-        Banco de datos
-      </desy-footer-navigation-item>
-      <desy-footer-navigation-item href="https://opendata.aragon.es/datos/temas">
-        Temas
-      </desy-footer-navigation-item>
-      <desy-footer-navigation-item
-        href="https://opendata.aragon.es/informacion/herramientas-para-usuarios-as-y-desarrolladores-as/interfaz-de-programacion-de-aplicaciones-apis-y-punto-sparql">
-        APIs disponibles
-      </desy-footer-navigation-item>
-    </desy-footer-navigation>
+  <!-- Nuevo footer listado de paginas -->
+  <div class="px-base py-base border-t border-neutral-base"></div>
+  <div class="container mx-auto px-base">
+    <div class="d-flex flex-column flex-lg-row flex-col flex-wrap gap-base">
 
-    <!-- 2ª columna: Servicios -->
-    <desy-footer-navigation [title]="'Servicios'">
-      <desy-footer-navigation-item href="https://opendata.aragon.es/servicios/landing-datos-enlazados">
-        Aragopedia: Datos enlazados
-      </desy-footer-navigation-item>
-      <desy-footer-navigation-item href="https://opendata.aragon.es/servicios/cobertura">
-        Análisis cobertura
-      </desy-footer-navigation-item>
-      <desy-footer-navigation-item href="https://opendata.aragon.es/servicios/landing-open-data-focus">
-        Open Data Focus
-      </desy-footer-navigation-item>
-      <desy-footer-navigation-item href="https://opendata.aragon.es/servicios/landing-presupuestos">
-        Presupuestos
-      </desy-footer-navigation-item>
-      <desy-footer-navigation-item href="https://opendata.aragon.es/servicios/fianzas-alquileres">
-        Alquileres
-      </desy-footer-navigation-item>
-      <desy-footer-navigation-item href="https://opendata.aragon.es/servicios/analytics">
-        Open Analytics Data
-      </desy-footer-navigation-item>
-      <desy-footer-navigation-item href="https://opendata.aragon.es/servicios/landing-open-social-data">
-        Open Social Data
-      </desy-footer-navigation-item>
-      <desy-footer-navigation-item href="https://opendata.aragon.es/informacion/aplicaciones-hechas-con-datos-abiertos-en-aragon-open-data">
-        Consulta todos los servicios
-      </desy-footer-navigation-item>
-    </desy-footer-navigation>
+      <!-- Columna 1: Datos -->
+      <div class="flex-1 mb-sm">
+        <h3 class="c-h4 mb-base text-black">
+          Datos
+        </h3>
 
-    <!-- 3ª columna: Información -->
-    <desy-footer-navigation [title]="'Información'">
-      <desy-footer-navigation-item href="https://opendata.aragon.es/informacion/blog-de-aragon-open-data">
-        Blog
-      </desy-footer-navigation-item>
-      <desy-footer-navigation-item href="https://opendata.aragon.es/informacion/eventos-de-datos-abiertos">
-        Eventos
-      </desy-footer-navigation-item>
-      <desy-footer-navigation-item href="https://opendata.aragon.es/informacion/conoce-aragon-open-data-y-los-datos-abiertos">
-        Conócenos
-      </desy-footer-navigation-item>
-      <desy-footer-navigation-item href="https://opendata.aragon.es/informacion/herramientas-para-usuarios-as-y-desarrolladores-as">
-        Herramientas para usuarios/as y desarrolladores/as
-      </desy-footer-navigation-item>
-      <desy-footer-navigation-item href="https://opendata.aragon.es/informacion/colabora-con-tus-propuestas">
-        Colabora
-      </desy-footer-navigation-item>
-      <desy-footer-navigation-item href="https://opendata.aragon.es/informacion/terminos-de-uso-licencias">
-        Términos de uso
-      </desy-footer-navigation-item>
-    </desy-footer-navigation>
-
-    <!-- Sección final de enlaces legales, etc. la metemos en <desy-footer-meta> -->
-    <desy-footer-meta [visuallyHiddenTitle]="'Enlaces legales'">
-      <!-- Observa que en meta, cada item se pone con <desy-footer-meta-item> -->
-      <desy-footer-meta-item href="https://opendata.aragon.es/">
-        Inicio
-      </desy-footer-meta-item>
-      <desy-footer-meta-item href="https://www.aragon.es/-/aviso-legal-1">
-        Aviso Legal
-      </desy-footer-meta-item>
-      <desy-footer-meta-item
-        href="https://www.aragon.es/-/detalle-sobre-las-cookies-en-el-portal-de-servicios-del-gobierno-de-aragon">
-        Política de cookies
-      </desy-footer-meta-item>
-      <desy-footer-meta-item href="https://www.aragon.es/-/politica-de-privacidad">
-        Política de privacidad
-      </desy-footer-meta-item>
-      <desy-footer-meta-item href="https://www.aragon.es/-/accesibilidad">
-        Accesibilidad
-      </desy-footer-meta-item>
-      <desy-footer-meta-item href="https://opendata.aragon.es/mapa-web">
-        Mapa Web
-      </desy-footer-meta-item>
-      <desy-footer-meta-item href="http://servicios.aragon.es/sus_publico/PublicoServlet?accion=1">
-        Suscripciones
-      </desy-footer-meta-item>
-    </desy-footer-meta>
-
-    <!-- Metemos en <desy-content> el bloque de "Creado por..." y "Todo el contenido" -->
-    <desy-content>
-      <hr class="border-neutral-base mb-base" />
-
-      <p class="mb-base text-sm c-link--neutral">
-        Creado por
-        <a class="c-link c-link--neutral" href="https://sda.aragon.es/">SDA Servicios Digitales de Aragón</a>
-      </p>
-      <p class="mb-base text-sm c-link--neutral">
-        Todo el contenido bajo
-        <a class="c-link c-link--neutral" href="https://creativecommons.org/licenses/by/4.0/legalcode.es" rel="license">
-          licencia CC BY 4.0
-        </a>
-      </p>
-      <p class="mb-base text-sm c-link--neutral">
-        <a class="c-link c-link--neutral" href="https://www.aragon.es/">Gobierno de Aragón</a>.
-        Edificio Pignatelli. <abbr title="Paseo">Pº</abbr> María Agustín, 36. 50004 - Zaragoza -
-        <abbr title="Teléfono">Tel.</abbr>
-        <a href="tel:+34 976714000" class="c-link c-link--neutral">+34 976714000</a>
-      </p>
-
-      <div class="mt-30 c-link--neutral">
-        <p>
-          <a href="https://opendata.aragon.es/-/fondos-europeos-aragon" class="d-block text-sm c-link"
-            title="Más información sobre los Fondos Europeos">
-            <span class="d-block c-footer__logo--ue c-link" role="img" aria-label="Logotipo Cofinanciado por la Unión Europea."></span>
-          </a>
-        </p>
+        <ul class="c-ul--no-bullets relative gap-base">
+          <li class="mt-base mb-xs">
+            <a class="text-sm c-link font-semibold" href="https://opendata.aragon.es/datos/catalogo">
+              Banco de datos
+            </a>
+          </li>
+          <li class="mt-base mb-xs">
+            <a class="text-sm c-link font-semibold" href="https://opendata.aragon.es/datos/temas">
+              Temas
+            </a>
+          </li>
+          <li class="mt-base mb-xs">
+            <a class="text-sm c-link font-semibold" href="https://opendata.aragon.es/informacion/herramientas-para-usuarios-as-y-desarrolladores-as/interfaz-de-programacion-de-aplicaciones-apis-y-punto-sparql">
+              APIs disponibles
+            </a>
+          </li>
+        </ul>
       </div>
-    </desy-content>
 
-  </desy-footer>
+      <!-- Columna 2: Servicios -->
+      <div class="flex-1 mb-sm">
+        <h3 class="c-h4 mb-base text-black">
+          Servicios
+        </h3>
+
+        <ul class="c-ul--no-bullets relative gap-base">
+          <li class="mt-base mb-xs">
+            <a class="text-sm c-link font-semibold" href="https://opendata.aragon.es/servicios/landing-presupuestos">
+              Presupuestos
+            </a>
+          </li>
+          <li class="mt-base mb-xs">
+            <a class="text-sm c-link font-semibold" href="https://opendata.aragon.es/servicios/landing-datos-enlazados">
+              Aragopedia: Datos enlazados
+            </a>
+          </li>
+          <li class="mt-base mb-xs">
+            <a class="text-sm c-link font-semibold" href="https://opendata.aragon.es/servicios/landing-fianzas-alquileres">
+              Alquileres: evolución precios
+            </a>
+          </li>
+          <li class="mt-base mb-xs">
+            <a class="text-sm c-link font-semibold" href="https://opendata.aragon.es/servicios/landing-empleo-publico">
+              Empleo Público
+            </a>
+          </li>
+          <li class="mt-base mb-xs">
+            <a class="text-sm c-link font-semibold" href="https://opendata.aragon.es/servicios/landing-cobertura">
+              Análisis Cobertura Móvil
+            </a>
+          </li>
+          <li class="mt-base mb-xs">
+            <a class="text-sm c-link font-semibold" href="https://opendata.aragon.es/servicios/landing-analytics">
+              Open Analytics Data
+            </a>
+          </li>
+          <li class="mt-base mb-xs">
+            <a class="text-sm c-link font-semibold" href="https://opendata.aragon.es/informacion/aplicaciones-hechas-con-datos-abiertos-en-aragon-open-data">
+              Consulta todos los servicios
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Columna 3: Información -->
+      <div class="flex-1 mb-sm">
+        <h3 class="c-h4 mb-base text-black">
+          Información
+        </h3>
+
+        <ul class="c-ul--no-bullets relative gap-base">
+          <li class="mt-base mb-xs">
+            <a class="text-sm c-link font-semibold" href="https://opendata.aragon.es/informacion/blog-de-aragon-open-data">
+              Blog
+            </a>
+          </li>
+          <li class="mt-base mb-xs">
+            <a class="text-sm c-link font-semibold" href="https://opendata.aragon.es/informacion/eventos-de-datos-abiertos">
+              Eventos
+            </a>
+          </li>
+          <li class="mt-base mb-xs">
+            <a class="text-sm c-link font-semibold" href="https://opendata.aragon.es/informacion/conoce-aragon-open-data-y-los-datos-abiertos">
+              Conócenos
+            </a>
+          </li>
+          <li class="mt-base mb-xs">
+            <a class="text-sm c-link font-semibold" href="https://opendata.aragon.es/informacion/herramientas-para-usuarios-as-y-desarrolladores-as">
+              Herramientas para usuarios/as y desarrolladores/as
+            </a>
+          </li>
+          <li class="mt-base mb-xs">
+            <a class="text-sm c-link font-semibold" href="https://opendata.aragon.es/informacion/colabora-con-tus-propuestas">
+              Colabora
+            </a>
+          </li>
+          <li class="mt-base mb-xs">
+            <a class="text-sm c-link font-semibold" href="https://opendata.aragon.es/informacion/terminos-de-uso-licencias">
+              Términos de uso
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="my-base border-t border-neutral-base">
+
+    <!-- Aviso legal y enlaces del pie -->
+    <div class="flex flex-wrap flex-col flex-row justify-between">
+      <div class="mb-base">
+        <h2 class="sr-only">Enlaces de pie de página</h2>
+        <ul class="c-ul--no-bullets d-flex flex-column flex-lg-row flex-wrap mb-base">
+          <li class="mb-sm mr-base">
+            <a class="text-sm c-link font-semibold" href="https://opendata.aragon.es/">
+              Inicio
+            </a>
+          </li>
+          <li class="mb-sm mr-base">
+            <a class="text-sm c-link font-semibold" href="https://www.aragon.es/-/portal-de-servicios-del-gobierno-de-aragon-aviso-legal">
+              Aviso Legal
+            </a>
+          </li>
+          <li class="mb-sm mr-base">
+            <a class="text-sm c-link font-semibold" href="https://www.aragon.es/-/detalle-sobre-las-cookies-en-el-portal-de-servicios-del-gobierno-de-aragon">
+              Política de cookies
+            </a>
+          </li>
+          <li class="mb-sm mr-base">
+            <a class="text-sm c-link font-semibold" href="https://www.aragon.es/-/politica-de-privacidad">
+              Política de privacidad
+            </a>
+          </li>
+          <li class="mb-sm mr-base">
+            <a class="text-sm c-link font-semibold" href="https://www.aragon.es/-/accesibilidad">
+              Accesibilidad
+            </a>
+          </li>
+          <li class="mb-sm mr-base">
+            <a class="text-sm c-link font-semibold" href="https://opendata.aragon.es/mapa-web">
+              Mapa Web
+            </a>
+          </li>
+          <li class="mb-sm mr-base">
+            <a class="text-sm c-link font-semibold" href="http://servicios.aragon.es/sus_publico/PublicoServlet?accion=1">
+              Suscripciones
+            </a>
+          </li>
+        </ul>
+
+        <div>
+          <p class="mb-0">
+            Todo el contenido bajo
+            <a class="text-sm c-link c-link--neutral" href="https://creativecommons.org/licenses/by/4.0/legalcode.es" rel="license">licencia CC BY 4.0</a>
+          </p>
+        </div>
+        <div>
+          <p class="mb-0">
+            <a class="c-link c-link--neutral" href="https://www.aragon.es/">
+              Gobierno de Aragón
+            </a>.
+            Edificio Pignatelli. <abbr title="Paseo">Pº</abbr> María Agustín, 36. 50004 - Zaragoza -
+            <abbr title="Teléfono">Tel.</abbr>
+            <a href="tel:+34 976714000" class="c-link c-link--neutral">
+              +34 976714000
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fondos Europeos -->
+    <div class="overflow-hidden">
+      <div class="flex flex-wrap gap-base lg:gap-x-2xl w-full pt-lg">
+        <div>
+          <p class="mb-3">
+            <a href="https://opendata.aragon.es/-/fondos-europeos-aragon" class="d-block text-sm c-link no-underline" title="Más información sobre los Fondos Estructurales y de Inversión Europeos (Fondos EIE)">
+              <span class="d-block c-footer__logo c-footer__logo--ue" role="img" aria-label="Logotipo Cofinanciado por la Unión Europea."></span>
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

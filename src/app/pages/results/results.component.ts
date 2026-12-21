@@ -5,7 +5,7 @@ import { TemasService } from 'src/app/components/temas/temas.service';
 import { TimeLineComponent } from 'src/app/components/timeline/timeline.component';
 import { TimeLineSvc } from 'src/app/components/timeline/timeline.service';
 import { catchError } from 'rxjs/operators';
-import { of } from 'rxjs';
+import { forkJoin, of } from 'rxjs';
 
 export interface Result {
   category: String;
@@ -119,11 +119,12 @@ export class ResultsComponent implements OnInit, AfterViewInit  {
         catchError(error => {
           console.error('Error obteniendo temas:', error);
           this.error = true;
+          this.mostrarSinResultados();
           return of(null);
         })
       )
       .subscribe(data => {
-        if (!data) return;
+        if (!data) { this.mostrarSinResultados(); return; }
         
         const temasProv = data.results.bindings;
         temasProv.forEach((element: any) => {
@@ -170,64 +171,63 @@ export class ResultsComponent implements OnInit, AfterViewInit  {
   
         this.queryUrlResultTemas = `https://opendata.aragon.es/sparql?default-graph-uri=&query=PREFIX+eli%3A+%3Chttp%3A%2F%2Fdata.europa.eu%2Feli%2Fontology%23%3E+%0D%0A%0D%0Aselect+distinct+%3Fitem+%3Ftipo+%3Fyear+str%28%3FlabelItem%29+%3FlabelTema+where+%7B+%0D%0A%0D%0A+++%7B++%0D%0A%0D%0A+++++select+distinct+%3FlabelItem+%3Fitem+%3Ftipo++concat%28xsd%3Aint%28substr%28str%28%3Fbegin%29%2C+1%2C+4%29%29%2C+%22+-+%22%2C+xsd%3Aint%28substr%28str%28%3Fend%29%2C+1%2C+4%29%29%29+as+%3Fyear+%3Ftema++from+%3Chttp%3A%2F%2Fopendata.aragon.es%2Fdef%2Fei2av2%3E++where+%7B+%0D%0A%0D%0A++++++++%3Fitem+a+%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fdcat%23Dataset%3E%3B+%0D%0A%0D%0A+++++++++++++++++++dct%3Atemporal+%3Fx1.+%0D%0A%0D%0A%3Fx1+%3Chttp%3A%2F%2Fwww.w3.org%2F2006%2FtimeInterval%3E+%3Fx2.+%0D%0A%0D%0AOPTIONAL+%7B+%0D%0A%0D%0A++%3Fx2+%3Chttp%3A%2F%2Fwww.w3.org%2F2006%2FtimehasBeginning%3E+%3Fx3.+%0D%0A%0D%0A++%3Fx3+%3Chttp%3A%2F%2Fwww.w3.org%2F2006%2FtimeInstant%3E+%3Fx4.+%0D%0A%0D%0A++%3Fx4+%3Chttp%3A%2F%2Fwww.w3.org%2F2006%2FtimeinXSDDate%3E+%3Fbegin.+%0D%0A%0D%0A++FILTER%28%21+regex%28%3Fbegin%2C+%22Curso%22%29%29.+%0D%0A%0D%0A++FILTER%28%21+regex%28%3Fbegin%2C+%22+de+%22%29%29.+%0D%0A%0D%0A++FILTER%28%21+regex%28%3Fbegin%2C+%22+actual%22%29%29.+%0D%0A%0D%0A++FILTER%28%21+regex%28%3Fbegin%2C+%22Temporada%22%29%29.+%0D%0A%0D%0A++FILTER%28%21+regex%28%3Fbegin%2C+%22+Trim%22%29%29.+%0D%0A%0D%0A++FILTER%28%21+regex%28%3Fbegin%2C+%22%2F%22%29%29.+%0D%0A%0D%0A++FILTER%28%3Fbegin%21%3D%22*%22%5E%5E%3Chttp%3A%2F%2Fwww.w3.org%2F2001%2FXMLSchema%23date%3E%29.+%0D%0A%0D%0A%7D+%0D%0A%0D%0A++FILTER+%28%21BOUND%28%3Fbegin%29%7C%7C+xsd%3Aint%28substr%28str%28%3Fbegin%29%2C+1%2C+4%29%29+%3E%3D+${safeFirstYear}+%29.+%0D%0A%0D%0AOPTIONAL+%7B+%0D%0A%0D%0A++%3Fx2+%3Chttp%3A%2F%2Fwww.w3.org%2F2006%2FtimehasEnd%3E+%3Fx5.+%0D%0A%0D%0A++%3Fx5+%3Chttp%3A%2F%2Fwww.w3.org%2F2006%2FtimeInstant%3E+%3Fx6.+%0D%0A%0D%0A++%3Fx6+%3Chttp%3A%2F%2Fwww.w3.org%2F2006%2FtimeinXSDDate%3E+%3Fend.+%0D%0A%0D%0A++FILTER%28%21+regex%28%3Fend%2C+%22Curso%22%29%29.+%0D%0A%0D%0A++FILTER%28%21+regex%28%3Fend%2C+%22+de+%22%29%29.+%0D%0A%0D%0A++FILTER%28%21+regex%28%3Fend%2C+%22+actual%22%29%29.+%0D%0A%0D%0A++FILTER%28%21+regex%28%3Fend%2C+%22Temporada%22%29%29.+%0D%0A%0D%0A++FILTER%28%21+regex%28%3Fend%2C+%22+Trim%22%29%29.+%0D%0A%0D%0A++FILTER%28%21+regex%28%3Fend%2C+%22%2F%22%29%29.+%0D%0A%0D%0A++FILTER%28%3Fend%21%3D%22*%22%5E%5E%3Chttp%3A%2F%2Fwww.w3.org%2F2001%2FXMLSchema%23date%3E%29.+%0D%0A%0D%0A%7D+%0D%0A%0D%0A++FILTER+%28%21BOUND%28%3Fbegin%29%7C%7C+xsd%3Aint%28substr%28str%28%3Fend%29%2C+1%2C+4%29%29+%3C%3D+${safeLastYear}%29.+%0D%0A%0D%0A++++++++%3Fitem+dct%3Atitle+%3FlabelItem.+%0D%0A%0D%0A++++++++%3Ftema+a+%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23Concept%3E%3B+%0D%0A%0D%0A++++++++%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23prefLabel%3E+%3FlabelTema.+%0D%0A%0D%0A++++++++%3Fitem+%3FpTema+%3Ftema.+%0D%0A%0D%0A++++++++VALUES+%3FpTema+%7B++%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fdcat%23theme%3E+%7D.+%0D%0A%0D%0A++++++++bind+%28%22dataset_ckan%22+as+%3Ftipo%29.+%0D%0A%0D%0A+++++%7D+%0D%0A%0D%0A++%7D+union+%7B+%0D%0A%0D%0A+++++select+distinct+%3FlabelItem+%3Fitem+%3Ftipo+%3Fyear+%3Ftema++from+%3Chttp%3A%2F%2Fopendata.aragon.es%2Fdef%2Fei2av2%3E+where+%7B+%0D%0A%0D%0A++++++++%3Fitem+%3Ftempo+%3Fo.+%0D%0A%0D%0A+%0D%0A%0D%0A+++++++filter%28regex%28%3Fitem%2C+%22%5Ehttp%3A%2F%2Fopendata.aragon.es%2Frecurso%2Furbanismo-infraestructuras%2Fdocumento%2F%22%29%29.+%0D%0A%0D%0A+++++++filter%28regex%28%3Fitem%2C+%22planeamiento%22%29%29.+%0D%0A%0D%0A++++++++++++++++values+%3Ftempo+%7B+%3Chttp%3A%2F%2Fdata.europa.eu%2Feli%2Fontology%2Fdate_publication%3E++%7D.+%0D%0A%0D%0A++++++++bind+%28xsd%3Aint%28substr%28%3Fo%2C+1%2C4%29%29+as+%3Fyear%29.+%0D%0A%0D%0A++++++++filter+%28%3Fyear+%3E%3D+${safeFirstYear}+%29.+%0D%0A%0D%0A++++++++filter+%28%3Fyear+%3C%3D+${safeLastYear}%29.+%0D%0A%0D%0A+++++++%3Fitem+%3FpTema+%3Ftema.+%0D%0A%0D%0A++++++++OPTIONAL+%7B+%3Fitem+%3FpredicadoLabel+%3FlabelItem.++%0D%0A%0D%0A++++++++++++VALUES+%3FpredicadoLabel+%7B+rdfs%3Alabel+dc%3Atitle+schema%3Atitle+%3Chttp%3A%2F%2Fwww.w3.org%2F2006%2Fvcard%2Fns%23fn%3E+%7D+%0D%0A%0D%0A++++++++%7D.+%0D%0A%0D%0A++++++++VALUES+%3FpTema+%7B+%3Chttp%3A%2F%2Fschema.org%2FadditionalType%3E+%7D.+%0D%0A%0D%0A++++++++bind+%28%22archivoSIUa%22+as+%3Ftipo%29.+%0D%0A%0D%0A++++%7D+%0D%0A%0D%0A++%7D+union+%7B+%0D%0A%0D%0A+++++select+distinct++%3Fitem3+as+%3Fitem+++%3FlabelItem+%3Ftipo+%3Fyear+%3Ftema+%3Chttp%3A%2F%2Fopendata.aragon.es%2Fdef%2Fei2av2%3E+where+%7B+%0D%0A%0D%0A++++++++%3Fitem+%3Ftempo+%3Fo.+%0D%0A%0D%0A++++++++%3Fitem+eli%3Ais_realized_by+%3Fitem2.++%0D%0A%0D%0A++++++++%3Fitem2+eli%3Atitle+%3FlabelItem.++%0D%0A%0D%0A++++++++%3Fitem2+eli%3Ais_embodied_by+%3Fitem3.++%0D%0A%0D%0A++++++++values+%3Ftempo+%7B++eli%3Adate_publication%7D.+%0D%0A%0D%0A++++++++bind+%28xsd%3Aint%28substr%28%3Fo%2C+1%2C4%29%29+as+%3Fyear%29.+%0D%0A%0D%0A++++++FILTER+%28%3Fo+%3E%3D+%22${safeFirstYear}-01-01TZ%22%5E%5Exsd%3AdateTime%29.+%0D%0A%0D%0A++++++FILTER+%28%3Fo+%3C%3D+%22${safeLastYear}-01-01TZ%22%5E%5Exsd%3AdateTime%29.+%0D%0A%0D%0A+++++++%3Fitem+%3FpTema+%3Ftema.+%0D%0A%0D%0A++++++++OPTIONAL+%7B+%3Fitem+%3FpredicadoLabel+%3Flabel.++%0D%0A%0D%0A++++++++++++VALUES+%3FpredicadoLabel+%7B+rdfs%3Alabel+dc%3Atitle+schema%3Atitle+%3Chttp%3A%2F%2Fwww.w3.org%2F2006%2Fvcard%2Fns%23fn%3E+%7D+%0D%0A%0D%0A++++++++%7D.+%0D%0A%0D%0A++++++++VALUES+%3FpTema+%7B+%3Chttp%3A%2F%2Fdata.europa.eu%2Feli%2Fontology%23is_about%3E+%7D.+%0D%0A%0D%0A++++++++bind+%28%22eli%22+as+%3Ftipo%29.+%0D%0A%0D%0A++++%7D+%0D%0A%0D%0A%7D+union+%7B+%0D%0A%0D%0A+++select+distinct+%3FlabelItem+%3Fitem+%3Ftipo+concat%28str%28%3Fminimo%29%2C+%22+-+%22%2C+str%28%3Fmaximo%29%29+as+%3Fyear+%3Ftema++where+%7B+%0D%0A%0D%0A++++++++select+distinct+%3FlabelItem+%3Fdsd+as+%3Fitem+%3Ftipo+%3Ftema+min%28%3Fyear%29+as+%3Fminimo+max%28%3Fyear%29+as+%3Fmaximo+where+%7B+%0D%0A%0D%0A++++++++++++%3Fobs+qb%3AdataSet+%3Fdataset.+%0D%0A%0D%0A++++++++++++%3Fdataset+%3Chttp%3A%2F%2Fpurl.org%2Flinked-data%2Fcube%23structure%3E+%3Fdsd.++%0D%0A%0D%0A++++++++++++%3Fobs+%3Chttp%3A%2F%2Fpurl.org%2Flinked-data%2Fsdmx%2F2009%2Fdimension%23refPeriod%3E+%3FrefPeriod.+%0D%0A%0D%0A++++++++++++%3FrefPeriod+time%3AinXSDgYear+%3Fyear.+%0D%0A%0D%0A++++++++++++filter%28xsd%3Aint%28%3Fyear%29+%3E%3D++${safeFirstYear}+%29.+%0D%0A%0D%0A++++++++++++filter%28xsd%3Aint%28%3Fyear%29+%3C%3D+${safeLastYear}%29.+%0D%0A%0D%0A++++++++++++%3Fdataset+%3FpTema+%3Ftema.+%0D%0A%0D%0A++++++++++++%3Fdsd+dc%3Atitle+%3FlabelItem.+%0D%0A%0D%0A++++++++++++VALUES+%3FpTema+%7B+%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Forg%23classification%3E+%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fdcat%23theme%3E+%7D.+%0D%0A%0D%0A++++++++++++bind%28%22cubo_estadistico%22+as+%3Ftipo%29.+%0D%0A%0D%0A++++++++%7D+%0D%0A%0D%0A++++%7D+%0D%0A%0D%0A+++%7D++%0D%0A%0D%0A++++VALUES+%3Ftema+%7B+${this.selectedUrlSplit}+%7D+%0D%0A%0D%0A++++++++%3Ftema+skos%3AprefLabel+%3FlabelTema.+%0D%0A%0D%0A++%0D%0A%0D%0A%7D+&format=application%2Fsparql-results%2Bjson&timeout=0&signal_void=on`;
   
-        this.temasSvc.getResults(this.queryDatasetsResults)
-          .pipe(
-            catchError(error => {
-              console.error('Error obteniendo datasets sin fecha:', error);
-              return of({ results: { bindings: [] } });
-            })
-          )
-          .subscribe(data => {
-            this.resultsSinFecha = data?.results.bindings || [];
-          });
+        console.log('=== QUERY DATASETS RESULTS ===');
+        console.log('Query completa:', this.queryDatasetsResults);
+        console.log('queryUrlResultTemas:', this.queryUrlResultTemas);
 
-        this.temasSvc.getResults(this.queryUrlResultTemas)
-          .pipe(
-            catchError(error => {
-              console.error('Error obteniendo resultados por temas:', error);
-              this.error = true;
-              return of({ results: { bindings: [] } });
-            })
-          )
+        // Las dos consultas se lanzan en paralelo pero se procesan juntas. Con
+        // suscripciones independientes el orden de llegada no esta garantizado y
+        // el listado podia componerse antes de disponer de los datasets sin fecha.
+        forkJoin({
+          sinFecha: this.temasSvc.getResults(this.queryDatasetsResults)
+            .pipe(
+              catchError(error => {
+                console.error('Error obteniendo datasets sin fecha:', error);
+                return of({ results: { bindings: [] } });
+              })
+            ),
+          porTemas: this.temasSvc.getResults(this.queryUrlResultTemas)
+            .pipe(
+              catchError(error => {
+                console.error('Error obteniendo resultados por temas:', error);
+                this.error = true;
+                return of({ results: { bindings: [] } });
+              })
+            )
+        })
           .subscribe({
-            next: (data) => {
-              const results = data.results.bindings || [];
-              results.forEach((element: any, i: any) => {
-                if (element.tipo.value === 'cubo_estadistico') {
-                  this.results[i] = { categoryURL: element.item.value, title: element['callret-3'].value, category: element.labelTema.value, resultURL: element.item.value, year: element.year.value, type: 'Cubo estadístico' }
-                } else if (element.tipo.value === 'dataset_ckan') {
-                  this.results[i] = {
-                    categoryURL: element.item.value, title: element['callret-3'].value, category: element.labelTema.value, resultURL: element.item.value, year: element.year.value, type: 'Dataset'
-                  }
-                } else if (element.tipo.value === 'eli') {
-                  this.results[i] = { categoryURL: element.item.value, title: element['callret-3'].value, category: element.labelTema.value, resultURL: element.item.value, year: element.year.value, type: 'ELI' }
-                }
-                else { this.results[i] = { categoryURL: element.item.value, title: element['callret-3'].value, category: element.labelTema.value, resultURL: element.item.value, year: element.year.value, type: 'SIUa' } }
+            next: ({ sinFecha, porTemas }) => {
+              this.resultsSinFecha = sinFecha?.results?.bindings || [];
+              const results = porTemas?.results?.bindings || [];
+              console.log('Resultados por temas:', results.length,
+                '| datasets sin fecha:', this.resultsSinFecha.length);
+
+              results.forEach((element: any, i: number) => {
+                this.results[i] = this.mapResultado(element);
               });
 
+              // Los datasets sin cobertura temporal se anexan siempre. Desde que el
+              // catalogo se toma del federador DCAT ningun dcat:Dataset publica
+              // dct:temporal, de modo que la rama "dataset_ckan" de la consulta union
+              // no devuelve filas y estos son los unicos datasets disponibles.
+              // El acotado por anos lo aplica despues applyYearFilter, que conserva
+              // siempre los elementos sin ano.
               let i: number = this.results.length;
+              this.resultsSinFecha.forEach((element: any) => {
+                this.results[i] = this.mapResultado(element);
+                i++;
+              });
 
-              if (this.firstYear === '1978' && this.lastYear === this.currentYear) {
-                this.resultsSinFecha.forEach((element: any) => {
-                  if (element.tipo.value === 'cubo_estadistico') {
-                    this.results[i] = { categoryURL: element.item.value, title: element['callret-3'].value, category: element.labelTema.value, resultURL: element.item.value, year: element.year.value, type: 'Cubo estadístico' }
-                  } else if (element.tipo.value === 'dataset_ckan') {
-                    this.results[i] = {
-                      categoryURL: element.item.value, title: element['callret-3'].value, category: element.labelTema.value, resultURL: element.item.value, year: element.year.value, type: 'Dataset'
-                    }
-                  } else if (element.tipo.value === 'eli') {
-                    this.results[i] = { categoryURL: element.item.value, title: element['callret-3'].value, category: element.labelTema.value, resultURL: element.item.value, year: element.year.value, type: 'ELI' }
-                  }
-                  else { this.results[i] = { categoryURL: element.item.value, title: element['callret-3'].value, category: element.labelTema.value, resultURL: element.item.value, year: element.year.value, type: 'SIUa' } }
-                  i++;
-                });
-              }
-
-              if (this.results[0].title === '') {
+              // Descarta el elemento vacio con el que se inicializa el array.
+              if (this.results.length > 0 && this.results[0].title === '') {
                 this.results.shift();
               }
 
-              this.results.forEach((element: any, i: number) => {
+              this.totalDatasets = 0;
+              this.totalCubes = 0;
+              this.totalEli = 0;
+              this.totalSiua = 0;
+              this.results.forEach((element: any) => {
                 if (element.type === 'Dataset') {
                   this.totalDatasets += 1;
                 } else if (element.type === 'Cubo estadístico') {
@@ -242,18 +242,51 @@ export class ResultsComponent implements OnInit, AfterViewInit  {
               this.items = this.results;
               this.numberOfResults = this.items.length;
               this.allResults = [...this.results];
-              // inicializa la página
+              // inicializa la pagina
               this.applyYearFilter(this.firstYear, this.lastYear);
             },
             error: (error) => {
-              console.error('Error en la suscripción a queryUrlResultTemas:', error);
+              console.error('Error componiendo los resultados:', error);
               this.error = true;
+              this.mostrarSinResultados();
             }
           });
-
-        this.showAll();
       });
     //### parseo de temas
+  }
+
+  /**
+   * Convierte una fila de resultados SPARQL en el modelo que consume la vista.
+   *
+   * @param element Binding devuelto por el endpoint SPARQL.
+   * @returns Resultado normalizado, con el tipo ya traducido a etiqueta legible.
+   */
+  private mapResultado(element: any) {
+    const tipos: { [clave: string]: string } = {
+      cubo_estadistico: 'Cubo estadístico',
+      dataset_ckan: 'Dataset',
+      eli: 'ELI'
+    };
+    return {
+      categoryURL: element.item.value,
+      title: element['callret-3'].value,
+      category: element.labelTema.value,
+      resultURL: element.item.value,
+      year: element.year.value,
+      type: tipos[element.tipo.value] || 'SIUa'
+    };
+  }
+
+  /**
+   * Deja la vista en un estado coherente de busqueda sin resultados, en lugar de
+   * mantener indefinidamente el indicador de carga cuando una consulta falla.
+   */
+  private mostrarSinResultados() {
+    this.results = [];
+    this.allResults = [];
+    this.items = [];
+    this.numberOfResults = 0;
+    this.pageOfItems = [];
   }
 
   // recibe el array de temas marcados

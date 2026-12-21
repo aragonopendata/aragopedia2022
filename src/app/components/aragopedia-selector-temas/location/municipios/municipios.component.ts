@@ -102,13 +102,14 @@ export class MunicipiosComponent implements OnInit {
   }
 
   selectMunicipio(municipioAux: any) {
-
+    console.log('=== SELECT MUNICIPIO ===');
+    console.log('📍 Municipio seleccionado:', municipioAux);
     this.selectedMunicipio = municipioAux;
     this.selected = this.selectedMunicipio;
 
     this.municipiosParsed.forEach((municipio: any) => {
       if (municipio.nombre === this.selectedMunicipio) {
-        
+        console.log('✅ Municipio encontrado en lista:', municipio);
         this.selectedId = municipio.id;
         if (this.locationService.comarcaNombre != '' || this.locationService.provincia != '' || this.locationService.provincia != undefined) {
 

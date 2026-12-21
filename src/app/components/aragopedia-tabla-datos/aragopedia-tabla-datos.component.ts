@@ -307,6 +307,8 @@ export class AragopediaTablaDatosComponent implements OnInit, OnChanges {
    * Configura las suscripciones al servicio (flujo original)
    */
   private setupServiceSubscriptions() {
+    console.log('=== SETUP SERVICE SUBSCRIPTIONS ===');
+
     this.aragopediaSvc.columnasTablaObserver.subscribe((dataColumnas: any) => {
       this.nombresColumnas = dataColumnas;
     });
@@ -315,6 +317,8 @@ export class AragopediaTablaDatosComponent implements OnInit, OnChanges {
       this.loading = true;
       
       this.aragopediaSvc.getData(data).subscribe((response: any) => {
+        console.log('=== QUERY TEMAS OBSERVER ===');
+        console.log('📥 Query recibida:', data);
         var dato = response.results.bindings[0];
         let datos = response.results.bindings;
         
@@ -394,7 +398,8 @@ export class AragopediaTablaDatosComponent implements OnInit, OnChanges {
 
         // Preparamos los datos para DESY
         this.prepareRowsData(response.results.bindings);
-        
+        console.log('✅ Datos preparados:', this.rowsData.length, 'filas');
+
         this.dataSrc = new MatTableDataSource(response.results.bindings);
         this.sortedData = new MatTableDataSource(this.dataSrc.data.slice());
 

@@ -1,52 +1,639 @@
-/* Estilos adicionales específicos para personalizaciones del header */
+/* Estilos del header adaptado del diseño extraído */
 
-/* Estilo para los enlaces dentro de los dropdowns */
+/* Variables de utilidad locales para el header */
+:host {
+  --header-bg: var(--desy-color-white, #ffffff);
+  --header-border: var(--desy-color-neutral-base, #92949b);
+  --header-text: var(--desy-color-black, #1f2331);
+  --header-link: var(--desy-color-primary-base, #00607a);
+  --header-warning: var(--desy-color-warning-base, #fdcb33);
+}
+
+/* Header principal */
+header {
+  font-family: var(--openSans, var(--font-family-sans-serif));
+  color: var(--header-text);
+  background-color: var(--header-bg);
+}
+
+/* Logo del Gobierno de Aragón */
+.inline-block {
+  display: inline-block;
+}
+
+.fill-current {
+  fill: currentColor;
+}
+
+/* Utilidades de Bootstrap/Tailwind */
+.bg-white {
+  background-color: var(--desy-color-white, #ffffff);
+}
+
+.border-b {
+  border-bottom: 1px solid var(--header-border);
+}
+
+.border-l {
+  border-left: 1px solid var(--header-border);
+}
+
+.border-neutral-base {
+  border-color: var(--desy-color-neutral-base, #92949b);
+}
+
+.d-flex {
+  display: flex;
+}
+
+.align-items-center {
+  align-items: center;
+}
+
+.justify-content-end {
+  justify-content: flex-end;
+}
+
+.justify-content-center {
+  justify-content: center;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.align-items-stretch {
+  align-items: stretch;
+}
+
+.min-h-14 {
+  min-height: 3.5rem;
+}
+
+.container {
+  max-width: 1248px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.px-base {
+  padding-left: var(--s-base, 1rem);
+  padding-right: var(--s-base, 1rem);
+}
+
+.pl-sm {
+  padding-left: var(--s-sm, 0.5rem);
+}
+
+.ml-sm {
+  margin-left: var(--s-sm, 0.5rem);
+}
+
+.p-sm {
+  padding: var(--s-sm, 0.5rem);
+}
+
+.text-black {
+  color: var(--desy-color-black, #1f2331);
+}
+
+.text-decoration-none {
+  text-decoration: none;
+}
+
+.text-uppercase {
+  text-transform: uppercase;
+}
+
+.relative {
+  position: relative;
+}
+
+.absolute {
+  position: absolute;
+}
+
+.right-0 {
+  right: 0;
+}
+
+.top-0 {
+  top: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.pointer-events-none {
+  pointer-events: none;
+}
+
+/* Botones del header */
+.c-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--header-text);
+  font-size: var(--desy-text-size-base, 1rem);
+  line-height: 1.5;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.c-button--transparent {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.c-button:hover {
+  color: var(--header-link);
+}
+
+.c-button:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  background-color: var(--header-warning);
+  color: var(--desy-color-black, #1f2331);
+}
+
+.c-button-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0.5rem;
+  background-color: transparent;
+  border: none;
+  color: var(--header-text);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.c-button-close:hover {
+  color: var(--header-link);
+}
+
+.c-button--sm {
+  padding: 0.25rem;
+}
+
+/* Menu collapse/accordion */
+.collapse {
+  visibility: hidden;
+  height: 0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.collapse.show {
+  visibility: visible;
+  height: auto;
+}
+
+/* Estilos para los enlaces dentro del menú */
 .c-link {
   text-decoration: none;
   color: #5c5963;
-  font-size: 14px;
-  font-style: normal;
-  line-height: 24px;
+  font-size: var(--desy-text-size-sm, 0.875rem);
+  line-height: 1.5;
+  transition: all 0.2s ease;
 }
 
 .c-link:hover {
-  color: #00607a;
+  color: var(--header-link);
   text-decoration: underline;
 }
 
 .c-link:focus {
-  background-color: #fdcb33;
+  background-color: var(--header-warning);
   outline: 2px solid transparent;
   outline-offset: 2px;
-  color: #1f2331;
-  box-shadow: 0 0 transparent, 0 0 transparent, inset 0 -2px 0 0 #1f2331;
+  color: var(--desy-color-black, #1f2331);
+  box-shadow: 0 0 transparent, 0 0 transparent, inset 0 -2px 0 0 var(--desy-color-black, #1f2331);
 }
 
-/* Estilos para las listas dentro de los dropdowns */
+.hover\\:text-primary-base:hover {
+  color: var(--header-link);
+}
+
+.hover\\:underline:hover {
+  text-decoration: underline;
+}
+
+.focus\\:bg-warning-base:focus {
+  background-color: var(--header-warning);
+}
+
+.focus\\:outline-none:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.focus\\:shadow-outline-focus:focus {
+  box-shadow: 0 0 transparent, 0 0 transparent, inset 0 -2px 0 0 var(--desy-color-black, #1f2331);
+}
+
+.focus\\:text-black:focus {
+  color: var(--desy-color-black, #1f2331);
+}
+
+/* Estilos para las listas */
 .c-ul--no-bullets {
-  padding-left: 0px;
-  margin-top: 8px;
-  margin-bottom: 8px;
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
 }
 
 .c-ul--no-bullets li {
-  list-style: none;
-  padding-bottom: 8px;
+  padding-bottom: 0.5rem;
 }
 
-.font-semibold {
-  font-weight: 400;
+/* Espaciado */
+.mt-base {
+  margin-top: var(--s-base, 1rem);
 }
 
-/* Añadir algún espacio para elementos dentro de los dropdowns */
+.mb-0 {
+  margin-bottom: 0;
+}
+
+.mb-4 {
+  margin-bottom: 1rem;
+}
+
+.my-sm {
+  margin-top: var(--s-sm, 0.5rem);
+  margin-bottom: var(--s-sm, 0.5rem);
+}
+
+.my-base {
+  margin-top: var(--s-base, 1rem);
+  margin-bottom: var(--s-base, 1rem);
+}
+
+.ml-3 {
+  margin-left: 0.75rem;
+}
+
+.ml-n3 {
+  margin-left: -0.75rem;
+}
+
+.px-xs {
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+}
+
+.py-xs {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
 .p-base {
-  padding: 0.5rem;
+  padding: var(--s-base, 1rem);
   text-align: left;
 }
 
-/* Asegurar que el contenido del header sea responsive */
-@media screen and (max-width: 767px) {
-  .desy-header-navigation {
-    display: none;
+/* Tipografía */
+.text-lg {
+  font-size: var(--desy-text-size-lg, 1.125rem);
+  line-height: 1.5;
+}
+
+.text-sm {
+  font-size: var(--desy-text-size-sm, 0.875rem);
+  line-height: 1.5;
+}
+
+.text-base {
+  font-size: var(--desy-text-size-base, 1rem);
+  line-height: 1.5;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.font-bold {
+  font-weight: var(--desy-font-weight-bold, 700);
+}
+
+.font-semibold {
+  font-weight: var(--desy-font-weight-semibold, 600);
+}
+
+.block {
+  display: block;
+}
+
+.d-inline-flex {
+  display: inline-flex;
+}
+
+.align-middle {
+  vertical-align: middle;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+.w-4 {
+  width: 1rem;
+}
+
+.h-4 {
+  height: 1rem;
+}
+
+.h-100 {
+  height: 100%;
+}
+
+.w-base {
+  width: var(--s-base, 1rem);
+}
+
+.h-2-5 {
+  height: 0.625rem;
+}
+
+.top-3 {
+  top: 0.75rem;
+}
+
+/* Responsive: Mobile */
+@media screen and (max-width: 1023px) {
+  .d-lg-none {
+    display: block;
   }
+
+  .d-none.d-lg-flex {
+    display: none !important;
+  }
+}
+
+/* Responsive: Desktop */
+@media screen and (min-width: 1024px) {
+  .d-lg-none {
+    display: none !important;
+  }
+
+  .d-none.d-lg-flex {
+    display: flex !important;
+  }
+}
+
+/* Flexbox utilities */
+.flex-column {
+  flex-direction: column;
+}
+
+.flex-lg-row {
+  @media (min-width: 1024px) {
+    flex-direction: row;
+  }
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.column-gap {
+  column-gap: 1rem;
+}
+
+.break-inside-avoid-column {
+  break-inside: avoid-column;
+}
+
+.break-after-column {
+  break-after: column;
+}
+
+.origin-top-left {
+  transform-origin: top left;
+}
+
+.overflow-x-auto {
+  overflow-x: auto;
+}
+
+/* Estados de componentes tree (para menú móvil) */
+.c-tree {
+  // Los estilos específicos del tree se manejan via las clases ya definidas
+}
+
+.c-tree__item {
+  // Los estilos específicos se manejan via las clases ya definidas
+}
+
+.c-tree__itemgroup {
+  // Los estilos específicos se manejan via las clases ya definidas
+}
+
+.c-tree__minus,
+.c-tree__plus {
+  transition: opacity 0.2s ease;
+}
+
+/* Párrafo específico del menú móvil */
+.c-paragraph-sm {
+  font-size: var(--desy-text-size-sm, 0.875rem);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.text-neutral-dark {
+  color: var(--desy-color-neutral-dark, #5e616b);
+}
+
+/* Form group */
+.c-form-group {
+  margin-bottom: 1rem;
+}
+
+/* Cursor pointer para elementos clickeables */
+.cursor-pointer {
+  cursor: pointer;
+}
+
+/* Transiciones suaves para el acordeón */
+.c-tree__itemgroup {
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.c-tree__itemgroup.hidden {
+  height: 0;
+  opacity: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* Mejorar la interacción con los elementos del acordeón */
+.c-tree__item [class*="cursor-pointer"]:hover {
+  background-color: var(--desy-color-warning-light, #fef6b2);
+}
+
+/* Iconos del acordeón */
+.c-tree__minus,
+.c-tree__plus {
+  transition: opacity 0.2s ease;
+}
+
+/* Estados del acordeón */
+.c-tree__item[aria-expanded="true"] .c-tree__plus {
+  display: none;
+}
+
+.c-tree__item[aria-expanded="false"] .c-tree__minus {
+  display: none;
+}
+
+/* Estilos específicos para móvil */
+@media screen and (max-width: 1023px) {
+
+  /* Títulos de sección en azul con subrayado siempre en móvil */
+  .c-tree__item .accordion-header {
+    color: var(--desy-color-primary-base, #00607a) !important;
+    text-decoration: underline !important;
+    font-weight: normal !important; /* NO en negrita */
+  }
+
+  /* Iconos +/- en azul en móvil */
+  .c-tree__minus,
+  .c-tree__plus {
+    color: var(--desy-color-primary-base, #00607a) !important;
+  }
+
+  /* Asegurar alineación izquierda para textos largos */
+  .c-tree__itemgroup .c-link,
+  .c-tree__itemgroup a {
+    text-align: left !important;
+    justify-content: flex-start !important;
+  }
+
+  /* Alineación izquierda para el contenedor de texto explicativo */
+  .c-paragraph-sm {
+    text-align: left !important;
+  }
+
+  /* Forzar alineación izquierda en todos los elementos de menú móvil */
+  .c-tree .text-lg,
+  .c-tree .d-flex,
+  .c-tree .relative {
+    text-align: left !important;
+    justify-content: flex-start !important;
+  }
+
+  /* Específicamente para textos largos */
+  a[href*="conoce-aragon-open-data"],
+  a[href*="herramientas-para-usuarios-as-y-desarrolladores-as"] {
+    text-align: left !important;
+    white-space: normal !important;
+    word-wrap: break-word !important;
+  }
+
+  /* Botón menú hamburguesa en azul */
+  .c-toggle__button,
+  .c-toggle__button span,
+  .c-toggle__button svg {
+    color: var(--desy-color-primary-base, #00607a) !important;
+    fill: var(--desy-color-primary-base, #00607a) !important;
+  }
+
+  /* Texto "Menú" en azul */
+  .c-toggle__button .d-inline-flex {
+    color: var(--desy-color-primary-base, #00607a) !important;
+  }
+}
+
+/* Estilos específicos para desktop */
+@media screen and (min-width: 1024px) {
+
+  /* Layout de 3 columnas separadas para desktop */
+  .d-none.d-lg-flex ul {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 4.75rem !important; /* Separación ajustada entre columnas */
+    width: 100% !important;
+    justify-content: flex-start !important; /* Alinear con el logo */
+    text-align: left !important;
+  }
+
+  .d-none.d-lg-flex ul > li {
+    flex: 1 !important;
+    min-width: 200px !important;
+    max-width: 300px !important;
+    text-align: left !important;
+  }
+
+  /* Títulos principales en azul, subrayados y MÁS negrita en desktop */
+  .d-none.d-lg-flex .font-bold {
+    color: var(--desy-color-primary-base, #00607a) !important;
+    text-decoration: underline !important;
+    font-weight: 800 !important; /* Más negrita que semibold */
+    font-size: 1rem !important; /* Solo 2px más grandes que los links */
+    margin-bottom: 0.25rem !important; /* Reducido de 1rem */
+    text-align: left !important;
+  }
+
+  /* Hover para subelementos en desktop */
+  .d-none.d-lg-flex ul ul a:hover {
+    color: var(--desy-color-primary-base, #00607a) !important;
+    text-decoration: underline !important;
+  }
+
+  /* Interlineado reducido a la mitad - espaciado entre elementos */
+  .d-none.d-lg-flex ul ul li {
+    margin: 0 !important; /* La mitad de 0.125rem */
+    text-align: left !important;
+  }
+
+  /* Asegurar que las listas anidadas sean columnas verticales */
+  .d-none.d-lg-flex ul ul {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.03125rem !important; /* La mitad de 0.0625rem */
+    list-style: none !important;
+    padding-left: 0 !important;
+    text-align: left !important;
+  }
+
+  /* Forzar alineación izquierda en todos los elementos del menú desktop */
+  .d-none.d-lg-flex * {
+    text-align: left !important;
+  }
+
+  /* Ajustar el contenedor principal para alinear con el logo */
+  .d-none.d-lg-flex {
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+    text-align: left !important;
+  }
+}
+
+/* Asegurar que el header no cause problemas de layout */
+header {
+  position: relative;
+  z-index: 1000;
 }

@@ -1,11 +1,62 @@
+.template__prevision-meteorologica {
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.prevision-meteorologica__iframe-container {
+    width: 100%;
+    margin: 0;
+    overflow: hidden;
+
+    iframe {
+        display: block;
+        width: 100%;
+        height: 185px;
+        border: none;
+    }
+}
+
 .poblacion {
     display: flex;
     justify-content: flex-start;
     flex-wrap: wrap;
+    gap: 1rem;
 
     .tabla,
     .grafica {
-        flex: 0 0 50%;
+        flex: 0 0 calc(50% - 0.5rem);
+        min-width: 300px; /* Ancho mínimo para evitar que se corte el contenido */
+        overflow-x: auto; /* Permite scroll horizontal si es necesario */
+    }
+
+    /* RESPONSIVE MOBILE-FIRST */
+    @media (max-width: 768px) {
+        flex-direction: column;
+        gap: 1.5rem;
+
+        .tabla,
+        .grafica {
+            flex: 1 1 auto;
+            width: 100%;
+            min-width: 300px; /* Mantener min-width para evitar colapso total */
+        }
+
+        .tabla {
+            order: 1;
+        }
+
+        .grafica {
+            order: 2;
+        }
+    }
+
+    @media (min-width: 769px) and (max-width: 1024px) {
+        gap: 1.5rem;
+
+        .tabla,
+        .grafica {
+            flex: 0 0 calc(50% - 0.75rem);
+        }
     }
 }
 
@@ -18,9 +69,15 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 3em;
- /*    background-color: #f4f4f4; */
-    margin: 4em 0;
+    /* ESPACIADO QUIRÚRGICAMENTE REDUCIDO - Era el mayor culpable */
+    padding: 0.5rem; /* De 3em (48px) -> 0.5rem (8px) en móvil */
+    margin: 0.5rem 0; /* De 4em (64px) -> 0.5rem (8px) en móvil */
+
+    /* Solo en desktop permitir más espaciado razonable */
+    @media (min-width: 1200px) {
+        padding: 1.5rem; /* Mucho menos que 3em original */
+        margin: 1.5rem 0; /* Mucho menos que 4em original */
+    }
     border-radius: 10px;
     transition: all .3s;
 
@@ -75,15 +132,38 @@
 }
 
 .template__statistics {
-    margin-bottom: 20em;
+    /* ESPACIADO MOBILE-FIRST MINIMALISTA */
+    margin-bottom: 1rem; /* Mínimo absoluto en móvil */
+
+    /* Tablet - margen moderado */
+    @media (min-width: 768px) {
+        margin-bottom: 1.5rem;
+    }
+
+    /* Desktop - margen normal */
+    @media (min-width: 1200px) {
+        margin-bottom: 2rem; /* Mucho menor que antes */
+    }
 }
 
 .return {
     width: fit-content;
-    position: fixed;
-    bottom: 10px;
-    right: 10px;
+    /* CAMBIO CRÍTICO: De fixed a sticky para no interferir con scroll calculation */
+    position: sticky;
+    bottom: 20px;
+    right: 20px;
+    float: right;
+    margin-top: auto;
     z-index: 999;
+    pointer-events: none;
+
+    /* En móvil, usar position normal para evitar interferencias */
+    @media (max-width: 768px) {
+        position: relative;
+        float: none;
+        margin: 1rem auto 0;
+        text-align: center;
+    }
 
     .return__btn {
         padding: 6px;
@@ -92,6 +172,8 @@
         outline: none;
         border-width: 0;
         cursor: pointer;
+        pointer-events: auto; // Solo el botón recibe clicks
+        touch-action: manipulation; // Optimiza para táctil
 
         background: rgba(0, 71, 92, 0.65);
         box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
@@ -120,7 +202,12 @@
 // Mat table styles
 
 .mat-tab-group {
-    margin-bottom: 48px;
+    /* MARGEN QUIRÚRGICAMENTE REDUCIDO - Era un gran culpable del overscroll */
+    margin-bottom: 1rem; /* De 48px -> 16px en móvil */
+
+    @media (min-width: 1200px) {
+        margin-bottom: 1.5rem; /* 24px en desktop - la mitad del original */
+    }
 }
 
 section.container {
@@ -321,8 +408,21 @@ section.container {
     // }
 
     .template__caracteristicas {
-        margin-bottom: 100px;
-        margin-top: 100px;
+        /* ESPACIADO MOBILE-FIRST MINIMALISTA */
+        margin-bottom: 1rem;
+        margin-top: 1rem;
+
+        /* Tablet - espaciado moderado */
+        @media (min-width: 768px) {
+            margin-bottom: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Desktop - espaciado normal sin ser excesivo */
+        @media (min-width: 1200px) {
+            margin-bottom: 2rem;
+            margin-top: 2rem;
+        }
 
         .caracteristicas__list {
             display: grid;
@@ -430,8 +530,21 @@ section.container {
             }
         }
 
-        margin-top: 100px;
-        margin-bottom: 100px;
+        /* ESPACIADO MOBILE-FIRST MINIMALISTA */
+        margin-top: 1rem;
+        margin-bottom: 1rem;
+
+        /* Tablet - espaciado moderado */
+        @media (min-width: 768px) {
+            margin-top: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Desktop - espaciado normal sin ser excesivo */
+        @media (min-width: 1200px) {
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
 
     }
 
@@ -459,63 +572,182 @@ section.container {
 }
 
 .tabla-container {
-    overflow-x: scroll;
+    /* SISTEMA TABLA RESPONSIVE MODERNO */
     width: 100%;
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-}
+    display: block;
+    margin: 1rem 0;
 
-.tabla-container::-webkit-scrollbar {
-    display: none;
+    /* Scroll horizontal suave cuando sea necesario */
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #dbdbdb transparent;
+
+    &::-webkit-scrollbar {
+        height: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background-color: #dbdbdb;
+        border-radius: 3px;
+    }
+
+    /* En móvil, asegurar que el contenedor no tenga restricciones de altura */
+    @media (max-width: 768px) {
+        /* Permitir que la tabla determine su propio tamaño */
+        width: 100%;
+        max-width: 100vw;
+        overflow-x: auto;
+        overflow-y: visible;
+    }
 }
 
 .tabla-poblacion {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    empty-cells: hide;
-    border-collapse: collapse;
-    border-spacing: 5px;
-    font-size: 16px;
+    /* TABLA RESPONSIVE MODERNA - USA DISPLAY TABLE NATIVO */
+    display: table;
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto 2em auto;
+    border-collapse: separate;
+    border-spacing: 0;
     border: 1px solid #dbdbdb;
     border-radius: 6px;
-    width: fit-content;
-    height: fit-content;
-    margin-bottom: 2em;
+    font-size: 16px;
+    background-color: white;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+    /* CRÍTICO: Asegurar que la tabla nunca sea más pequeña que su contenido */
+    table-layout: auto;
+    white-space: nowrap;
 
     tr {
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-start;
-        align-items: flex-start;
-        padding: 1em;
-        border-left: 1px solid #dbdbdb;
-        border-right: 1px solid #dbdbdb;
-        border-radius: 2px;
-        text-align: center;
-        width: 100%;
+        display: table-row;
+
+        &:first-child {
+            th, td {
+                border-top: none;
+            }
+        }
+
+        th, td {
+            display: table-cell;
+            padding: 1em 1.2em;
+            text-align: center;
+            vertical-align: middle;
+            border-top: 1px solid #f0f0f0;
+            border-right: 1px solid #f0f0f0;
+            min-width: 80px;
+
+            &:last-child {
+                border-right: none;
+            }
+
+            span {
+                display: block;
+                font-size: 16px;
+                font-weight: 500;
+            }
+        }
 
         th {
-            flex: 0 0 20%;
-            text-transform: uppercase;
-            color: var(--accent-color);
-            margin-bottom: 1em;
-            padding: .5em 1.5em;
             background-color: #D6EAF0;
-            border-radius: 3px;
-            align-self: center;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            position: sticky;
+            left: 0;
+            z-index: 10;
+
+            /* En móvil, usar position normal para evitar problemas de scroll */
+            @media (max-width: 768px) {
+                position: static;
+                z-index: auto;
+                /* ASEGURAR que el texto del header nunca se corte */
+                min-width: max-content;
+                white-space: nowrap;
+                overflow: visible;
+                text-overflow: clip;
+            }
         }
 
         td {
-            padding: 0;
-            align-self: center;
+            background-color: white;
+            transition: background-color 0.2s ease;
+
+            &:hover {
+                background-color: #f8f9fa;
+            }
+        }
+    }
+
+    /* RESPONSIVE MOBILE-FIRST */
+    @media (max-width: 768px) {
+        /* En móvil, usar tabla responsiva que se ajuste al contenedor */
+        display: table;
+        width: 100%;
+        min-width: max-content; /* Se ajusta al contenido sin forzar tamaño específico */
+
+        th, td {
+            padding: 0.8em 0.6em;
+            min-width: 50px;
+            font-size: 14px;
+            white-space: nowrap; /* Evita que el texto se divida en líneas */
 
             span {
-                display: flex;
-                font-size: 16px;
-                margin-bottom: 10px;
+                font-size: 14px;
             }
+        }
+
+        th {
+            font-size: 12px;
+            padding: 0.8em 0.6em;
+        }
+    }
+
+    @media (max-width: 480px) {
+        /* En móviles muy pequeños, diseño más compacto sin forzar ancho */
+        min-width: max-content;
+        font-size: 13px;
+
+        th, td {
+            padding: 0.5em 0.4em;
+            min-width: 45px;
+            font-size: 13px;
+            white-space: nowrap;
+
+            span {
+                font-size: 12px;
+            }
+        }
+
+        th {
+            font-size: 11px;
+            padding: 0.6em 0.4em;
+        }
+    }
+
+    /* TABLET */
+    @media (min-width: 769px) and (max-width: 1024px) {
+        width: auto;
+        min-width: auto;
+
+        th, td {
+            padding: 1em 1.5em;
+        }
+    }
+
+    /* DESKTOP */
+    @media (min-width: 1025px) {
+        th, td {
+            padding: 1.2em 2em;
+            min-width: 100px;
         }
     }
 }
@@ -551,9 +783,7 @@ section.container {
 }
 
 @media screen and (min-width: 992px) {
-    .tabla-poblacion {
-        flex-direction: row;
-    }
+    /* .tabla-poblacion ahora usa su propio sistema responsive interno */
 
     .template {
 
@@ -613,7 +843,7 @@ section.container {
                     a {
                         display: block;
                         max-width: 300px;
-                        overflow: overlay;
+                        overflow: auto;
                     }
                 }
             }
@@ -651,7 +881,7 @@ section.container {
 
 
 .card_contacto-container{
-    width: 325px;
+    width: 290px;
 }
 
 .section-title {
@@ -821,18 +1051,24 @@ section.container {
     background-color: rgba(14, 165, 233, 0.1);
   }
   
-  // Prevenir selección de texto accidental
+  // Optimizar para móviles - permitir scroll táctil
   .query-link {
-    user-select: none;
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
+    touch-action: manipulation;
+
+    @media screen and (min-width: 769px) {
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+    }
   }
   
-  // Estado activo (cuando se hace clic)
-  .query-link:active {
-    transform: translateY(1px);
-    opacity: 0.8;
+  // Estado activo (cuando se hace clic) - solo en desktop
+  @media screen and (min-width: 769px) {
+    .query-link:active {
+      transform: translateY(1px);
+      opacity: 0.8;
+    }
   }
   
   // Estilos para enlaces deshabilitados (si fuera necesario)

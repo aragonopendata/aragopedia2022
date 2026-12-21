@@ -312,10 +312,19 @@ setupSliderHandlers(canvas: HTMLCanvasElement) {
   
   // Touch events for mobile - similar logic
   const handleTouchStart = (e: TouchEvent) => {
-    e.preventDefault();
     const rect = canvas.getBoundingClientRect();
     const x = e.touches[0].clientX - rect.left;
     const y = e.touches[0].clientY - rect.top;
+
+    // Solo prevenir default si realmente estamos interactuando con un handle
+    const isInteractingWithHandle = isNearHandle(x, y, this.slider.leftHandle.x) ||
+                                   isNearHandle(x, y, this.slider.rightHandle.x);
+
+    if (!isInteractingWithHandle) {
+      return; // Permitir scroll normal si no estamos tocando un handle
+    }
+
+    e.preventDefault(); // Solo bloquear cuando interactuamos con handles
     
     // Inicializar los índices guardados si aún no se han establecido
     if (this.savedLeftIndex === -1 || this.savedRightIndex === -1) {
@@ -340,8 +349,9 @@ setupSliderHandlers(canvas: HTMLCanvasElement) {
   };
   
   const handleTouchMove = (e: TouchEvent) => {
-    e.preventDefault();
-    if (!this.activeHandle) return;
+    if (!this.activeHandle) return; // Permitir scroll normal si no hay handle activo
+
+    e.preventDefault(); // Solo bloquear cuando estamos moviendo un handle
     
     const rect = canvas.getBoundingClientRect();
     const x = e.touches[0].clientX - rect.left;
@@ -377,16 +387,16 @@ setupSliderHandlers(canvas: HTMLCanvasElement) {
   document.removeEventListener('mousemove', handleMouseMove);
   document.removeEventListener('mouseup', endDrag);
   canvas.removeEventListener('touchstart', handleTouchStart);
-  document.removeEventListener('touchmove', handleTouchMove);
-  document.removeEventListener('touchend', endDrag);
-  
-  // Agregar nuevos event listeners
+  canvas.removeEventListener('touchmove', handleTouchMove);
+  canvas.removeEventListener('touchend', endDrag);
+
+  // Agregar nuevos event listeners - limitados al canvas para touch events
   canvas.addEventListener('mousedown', handleMouseDown);
-  document.addEventListener('mousemove', handleMouseMove);
+  document.addEventListener('mousemove', handleMouseMove); // Mouse move sigue en document para mejor UX
   document.addEventListener('mouseup', endDrag);
   canvas.addEventListener('touchstart', handleTouchStart);
-  document.addEventListener('touchmove', handleTouchMove);
-  document.addEventListener('touchend', endDrag);
+  canvas.addEventListener('touchmove', handleTouchMove); // Touch events limitados al canvas
+  canvas.addEventListener('touchend', endDrag);
 }
 
 // Nuevo método para actualizar la posición de ambos handles basado en los índices guardados

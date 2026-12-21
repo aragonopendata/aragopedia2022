@@ -1,6 +1,10 @@
 .timeline-container {
   margin: auto;
   margin-bottom: 2.5rem; /* Increased bottom margin for better separation */
+
+  // Optimización para scroll móvil
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
 }
 
 .timeline-chart-container {
@@ -13,6 +17,9 @@
   canvas {
     max-width: 100%;
     height: auto;
+
+    // Optimización para móvil
+    touch-action: pinch-zoom pan-x; // Permite zoom y scroll horizontal, pero no interfiere con scroll vertical de página
   }
 }
 
